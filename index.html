@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav & Ananya | Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="hero-tag">Together With Their Families</p>
+    <h1>Aarav & Ananya</h1>
+    <p class="hero-date">February 13–14, 2027 • Hyderabad</p>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
+      <a href="haldi.html" class="btn-primary">Start Exploring Events</a>
+      <a href="rsvp.html" class="btn-outline" style="color: #fff; border-color: #e5cfa3;">RSVP</a>
+    </div>
+  </header>
+
+  <section class="countdown-section">
+    <p style="color: var(--gold-light); letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.8rem;">Countdown to Wedding</p>
+    <div class="countdown-grid">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--maroon); text-align: center; margin-bottom: 1.25rem;">
+      Events (One by One)
+    </h2>
+
+    <div class="event-list">
+      <a href="haldi.html" class="event-row">
+        <div>
+          <h3>1. Haldi</h3>
+          <p>Sat, Feb 13 • 10:30 AM • Poolside Lawn</p>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+
+      <a href="sangeet.html" class="event-row">
+        <div>
+          <h3>2. Sangeet</h3>
+          <p>Sat, Feb 13 • 7:00 PM • Grand Ballroom</p>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+
+      <a href="wedding.html" class="event-row">
+        <div>
+          <h3>3. Wedding & Reception</h3>
+          <p>Sun, Feb 14 • 11:15 AM • Main Courtyard</p>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>With love, Aarav & Ananya</footer>
+
+  <script>
+    const weddingDate = new Date("Feb 14, 2027 11:15:00").getTime();
+    setInterval(() => {
+      const diff = weddingDate - Date.now();
+      if (diff <= 0) return;
+      document.getElementById("days").innerText = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }, 1000);
+  </script>
+</body>
+</html>

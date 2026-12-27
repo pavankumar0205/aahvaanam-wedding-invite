@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding & Reception | Aarav & Ananya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-page wedding-theme">
+  <nav class="topbar">
+    <a href="sangeet.html">← Sangeet</a>
+    <span class="brand">👑 The Royal Wedding</span>
+    <a href="rsvp.html">RSVP</a>
+  </nav>
+
+  <main class="container">
+    <div class="event-detail-card">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Wedding Ceremony" class="event-hero-img" />
+      <p class="hero-tag" style="color: #c5a059; font-weight: 600;">Sunday, Feb 14, 2027</p>
+      <h1>The Wedding Muhurtham</h1>
+      <p style="margin-bottom: 0.4rem;">With the blessings of our families, we invite you to witness the sacred vows as we begin forever.</p>
+      <p style="color: #6e625c;"><strong>Muhurtham: 11:15 AM</strong> • Main Courtyard, Taj Falaknuma</p>
+      <span class="dress-code">👑 Dress Code: Traditional Ethnic / Silk</span>
+      <div>
+        <a href="https://maps.google.com/?q=Taj+Falaknuma+Palace+Hyderabad" target="_blank" class="btn-outline">📍 Open Google Maps</a>
+      </div>
+
+      <div class="page-nav">
+        <a href="sangeet.html" class="btn-outline">← Prev: Sangeet</a>
+        <a href="rsvp.html" class="btn-primary">Proceed to RSVP →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Music Player -->
+  <audio id="bgMusic" loop>
+    <source src="wedding.mp3" type="audio/mpeg" />
+</audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Wedding Music</button>
+
+  <script>
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    function toggleMusic() {
+      if (audio.paused) { audio.play(); btn.innerText = "⏸ Pause Music"; }
+      else { audio.pause(); btn.innerText = "🎵 Play Wedding Music"; }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangeet | Aarav & Ananya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-page sangeet-theme">
+  <nav class="topbar">
+    <a href="haldi.html">← Haldi</a>
+    <span class="brand">🪩 Sangeet Night</span>
+    <a href="rsvp.html">RSVP</a>
+  </nav>
+
+  <main class="container" style="position: relative; z-index: 2;">
+    <div class="event-detail-card">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80" alt="Sangeet Party" class="event-hero-img" />
+      <p class="hero-tag" style="color: #ffea00;">Saturday, Feb 13, 2027</p>
+      <h1>Dance Till Midnight</h1>
+      <p style="margin-bottom: 0.4rem;">Drinks, beats, dance-offs & pure Bollywood madness under the spotlights!</p>
+      <p style="opacity: 0.85;"><strong>7:00 PM Onwards</strong> • Grand Ballroom, Taj Falaknuma</p>
+      <span class="dress-code">✨ Dress Code: Indo-Western Glam & Sparkle</span>
+      <div>
+        <a href="https://maps.google.com/?q=Taj+Falaknuma+Palace+Hyderabad" target="_blank" class="btn-outline">📍 Open Google Maps</a>
+      </div>
+
+      <div class="page-nav">
+        <a href="haldi.html" class="btn-outline">← Prev: Haldi</a>
+        <a href="wedding.html" class="btn-primary">Next: Wedding →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Music Player -->
+  <audio id="bgMusic" loop>
+    <source src="sangeet.mp3" type="audio/mpeg" />  
+  </audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Party Beat</button>
+
+  <script>
+    // Twinkling disco lights
+    const colors = ["#ffea00", "#e040fb", "#00e5ff", "#ff4081"];
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * 2) + "s";
+      document.body.appendChild(s);
+    }
+
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    function toggleMusic() {
+      if (audio.paused) { audio.play(); btn.innerText = "⏸ Pause Beat"; }
+      else { audio.pause(); btn.innerText = "🎵 Play Party Beat"; }
+    }
+  </script>
+</body>
+</html>

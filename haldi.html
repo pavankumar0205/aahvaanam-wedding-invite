@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haldi | Aarav & Ananya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-page haldi-theme">
+  <nav class="topbar">
+    <a href="index.html">← Home</a>
+    <span class="brand">🌼 Haldi Ceremony</span>
+    <a href="rsvp.html">RSVP</a>
+  </nav>
+
+  <main class="container" style="position: relative; z-index: 2;">
+    <div class="event-detail-card">
+      <img src="https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=1000&q=80" alt="Haldi Ceremony" class="event-hero-img" />
+      <p class="hero-tag" style="color: #e65100; font-weight: 600;">Saturday, Feb 13, 2027</p>
+      <h1>Sun-Kissed Haldi</h1>
+      <p style="margin-bottom: 0.4rem;">Bring your brightest smiles & get ready to be drenched in turmeric, flowers, and laughter!</p>
+      <p style="opacity: 0.85;"><strong>10:30 AM – 1:00 PM</strong> • Poolside Lawn, Taj Falaknuma</p>
+      <span class="dress-code">🌼 Dress Code: Shades of Yellow & White</span>
+      <div>
+        <a href="https://maps.google.com/?q=Taj+Falaknuma+Palace+Hyderabad" target="_blank" class="btn-outline">📍 Open Google Maps</a>
+      </div>
+
+      <div class="page-nav">
+        <a href="index.html" class="btn-outline">← Home</a>
+        <a href="sangeet.html" class="btn-primary">Next: Sangeet →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Music Player -->
+  <audio id="bgMusic" loop>
+    <source src="haldi.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Haldi Vibe</button>
+
+  <script>
+    // Floating marigold petals
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = (4 + Math.random() * 4) + "s";
+      p.style.animationDelay = Math.random() * 5 + "s";
+      p.style.background = i % 2 === 0 ? "#ff9800" : "#ffeb3b";
+      document.body.appendChild(p);
+    }
+
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    function toggleMusic() {
+      if (audio.paused) { audio.play(); btn.innerText = "⏸ Pause Music"; }
+      else { audio.pause(); btn.innerText = "🎵 Play Haldi Vibe"; }
+    }
+  </script>
+</body>
+</html>
